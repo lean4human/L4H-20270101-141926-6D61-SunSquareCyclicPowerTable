@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first candidate at length two has cyclic sum five, which is nonsquare. The final count is 525 at length thirteen.",
+      "clause": "exact-counts",
+      "conclusion": "Every corresponding count equals the printed value, in order from zero at length two up to 525 at length thirteen.",
+      "definitions": "cyclicSquareCount counts permutations with last value fixed and an existential integer square root of the directed sum.",
+      "dependencies": "The offset is one more than m, and the call at index k uses m equal to k plus one, giving length k plus two.",
+      "hypotheses": "The largest symbol condition and the square criterion are applied at each length before computing the cardinality.",
+      "nonvacuity": "The direct checks include both zero-count cases and a positive candidate at length four with cyclic sum one hundred.",
+      "quantifiers": "The equality compares the ordered list of all twelve lengths two through thirteen, indexed by k from zero through eleven.",
+      "scope_and_credit": "Zhi-Wei Sun supplied the sequence and Jinyuan Wang supplied the final three counts, as credited in line twenty-three.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f8ba44244252f147de117013ff65b8052579bb1ca35bd9a416c101f5c1c5cfb4",
+  "repository": "lean4human/L4H-20270101-141926-6D61-SunSquareCyclicPowerTable",
+  "reviewer_operation": "site-review-c0z_0D-AeYJ9tuUmRa5ZPqjXm-3M5zORyEAiF4yMNuo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact Lean target uses the full directed cyclic adjacency sum on all symbols, includes the wraparound summand and fixes the maximum entry at the last position. Line two and the offset on line twenty-one give the twelve counts beginning at two. My independent recursion fixes the largest symbol, appends each unused symbol exactly once at each branch, and computes the closing directed power when all symbols have been used. It tests the complete factorial leaf count at each order. Filtering by square residues modulo 4096 preserves every possible square, and the remaining sums are checked by an integer-corrected square root. At order thirteen it tested 479001600 distinct permutations and found 525. More generally every count agreed with the printed list.",
+  "source_digest": "3ed2544611fefc6bf937f290ae49b107e7bf794887c2eca90db4da8cfc927ba6",
+  "target_id": "proposition"
+}

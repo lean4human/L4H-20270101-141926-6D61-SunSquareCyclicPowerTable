@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "5fcb6c781471a07fbbd9d5f327ece7f815dbe753bdf9cd1577e2603060425133",
-      "source": {
-        "revision": "7219e0bea9d46db73b9129b506ff056622461553",
-        "path": "README.md",
-        "sha256": "3ed2544611fefc6bf937f290ae49b107e7bf794887c2eca90db4da8cfc927ba6",
-        "authors": [
-          "Zhi-Wei Sun"
-        ],
-        "locator": "Zhi-Wei Sun, OEIS A342965, revision thirty-three, printed counts and definition on lines two and three. Line twenty-one gives the offset, line twenty-two names Sun as the sequence author, and line twenty-three credits Jinyuan Wang with the last three counts.",
-        "prior_credit": "Zhi-Wei Sun defined the sequence and posed the conjecture in 2021. Jinyuan Wang contributed the PARI program and the values at lengths eleven through thirteen."
-      },
       "reading": {
         "en": {
           "statement": "For each integer $n\\ge 2$, consider permutations $\\tau$ of $\\{1,\\ldots,n\\}$ with $\\tau(n)=n$. Set $\\tau(n+1)=\\tau(1)$ and write $S(\\tau)=\\sum_{i=1}^n \\tau(i)^{\\tau(i+1)}$. Let $a(n)$ count those permutations for which $S(\\tau)$ is a perfect square. Count different ordered permutations separately.\n\nFor $n=2,3,\\ldots,13$, the values of $a(n)$ in order are $0,0,1,2,1,6,6,10,27,105,245,525$.",
@@ -35,7 +23,43 @@
           "title": "循环幂和为平方的排列的初始计数",
           "value": "核实十二项精确计数，分别计入不同的有向排列。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The first two entries use lengths two and three.",
+        "correspondence": {
+          "conclusion": "For each integer $n\\ge 2$, consider permutations $\\tau$ of $\\{1,\\ldots,n\\}$ with $\\tau(n)=n$. Set $\\tau(n+1)=\\tau(1)$ and write $S(\\tau)=\\sum_{i=1}^n \\tau(i)^{\\tau(i+1)}$. Let $a(n)$ count those permutations for which $S(\\tau)$ is a perfect square. Count different ordered permutations separately.\n\nFor $n=2,3,\\ldots,13$, the values of $a(n)$ in order are $0,0,1,2,1,6,6,10,27,105,245,525$.",
+          "correspondence": "Lean uses zero-based positions and adds one to each label, uses cyclic successor, and takes the cardinality of the finite subtype.",
+          "definitions": "The finite subtype consists of permutations fixing the last position that have a square directed sum.",
+          "hypotheses": "For each integer $n\\ge 2$, consider permutations $\\tau$ of $\\{1,\\ldots,n\\}$ with $\\tau(n)=n$. Set $\\tau(n+1)=\\tau(1)$ and write $S(\\tau)=\\sum_{i=1}^n \\tau(i)^{\\tau(i+1)}$. Let $a(n)$ count those permutations for which $S(\\tau)$ is a perfect square. Count different ordered permutations separately.",
+          "reviewer": "site-review-c0z_0D-AeYJ9tuUmRa5ZPqjXm-3M5zORyEAiF4yMNuo",
+          "scope": "Lengths two through thirteen.",
+          "source_statement": "0,0,1,2,1,6,6,10,27,105,245,525"
+        },
+        "dependencies": "Uses cyclic addition on finite indices, permutations, finite natural cardinality, and natural exponentiation.",
+        "domains": "The size of the permutation is the Lean parameter plus one. Labels and square roots are nonnegative integers, with labels starting at one.",
+        "evidence": {
+          "audit_sha256": "3f4e45dfec75cc82307df44e94ecdb087f744c8257114e939d5ff0c019314239",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f8ba44244252f147de117013ff65b8052579bb1ca35bd9a416c101f5c1c5cfb4"
+        },
+        "nonvacuity": "The length-four permutation two, one, three, four has sum one hundred.",
+        "preparer": "site-publication-7219e0bea9d46db73b9129b506ff056622461553",
+        "reviewer": "site-review-c0z_0D-AeYJ9tuUmRa5ZPqjXm-3M5zORyEAiF4yMNuo",
+        "source_sha256": "3ed2544611fefc6bf937f290ae49b107e7bf794887c2eca90db4da8cfc927ba6",
+        "target_digest": "5fcb6c781471a07fbbd9d5f327ece7f815dbe753bdf9cd1577e2603060425133"
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Zhi-Wei Sun, OEIS A342965, revision thirty-three, printed counts and definition on lines two and three. Line twenty-one gives the offset, line twenty-two names Sun as the sequence author, and line twenty-three credits Jinyuan Wang with the last three counts.",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun defined the sequence and posed the conjecture in 2021. Jinyuan Wang contributed the PARI program and the values at lengths eleven through thirteen.",
+        "revision": "7219e0bea9d46db73b9129b506ff056622461553",
+        "sha256": "3ed2544611fefc6bf937f290ae49b107e7bf794887c2eca90db4da8cfc927ba6"
+      },
+      "state": "ready",
+      "target_digest": "5fcb6c781471a07fbbd9d5f327ece7f815dbe753bdf9cd1577e2603060425133"
     }
   }
 }
